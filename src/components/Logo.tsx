@@ -5,12 +5,14 @@ export interface EmblemProps {
   className?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl';
   variant?: 'light' | 'dark' | 'gold' | 'plum';
+  light?: boolean;
 }
 
 export function Emblem({
   className = '',
   size = 'md',
   variant = 'dark',
+  light = false,
 }: EmblemProps) {
   const [imgError, setImgError] = useState(false);
 
@@ -20,6 +22,8 @@ export function Emblem({
     lg: 'h-12 sm:h-14',
     xl: 'h-16 sm:h-20',
   };
+
+  const isLight = light || variant === 'light';
 
   if (!imgError) {
     return (
@@ -38,7 +42,7 @@ export function Emblem({
       className={`w-10 h-10 rounded-xl bg-[#3E114D] border border-[#D4AF37]/50 flex items-center justify-center shadow-sm shrink-0 ${className}`}
     >
       <svg
-        className="w-5 h-5 text-[#EAC765]"
+        className={`w-5 h-5 ${isLight ? 'text-[#EAC765]' : 'text-[#EAC765]'}`}
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -59,6 +63,8 @@ export function Emblem({
 export interface LogoProps {
   className?: string;
   variant?: 'light' | 'dark' | 'gold' | 'plum';
+  light?: boolean;
+  compact?: boolean;
   size?: 'sm' | 'md' | 'lg' | 'xl';
   showSlogan?: boolean;
   showTagline?: boolean;
@@ -70,15 +76,18 @@ export interface LogoProps {
 export function Logo({
   className = '',
   variant = 'dark',
+  light = false,
+  compact = false,
   size = 'md',
   showSlogan = true,
   showTagline,
   showText = true,
   iconOnly = false,
-  to, // undefined by default to prevent nested <a> tags
+  to,
 }: LogoProps) {
-  const isLight = variant === 'light';
-  const displayTagline = showTagline !== undefined ? showTagline : showSlogan;
+  const isLight = light || variant === 'light';
+  const effectiveSize = compact ? 'sm' : size;
+  const displayTagline = !compact && (showTagline !== undefined ? showTagline : showSlogan);
 
   const textSizes = {
     sm: 'text-sm',
@@ -88,14 +97,14 @@ export function Logo({
   };
 
   const content = (
-    <div className={`inline-flex items-center gap-3 select-none group ${className}`}>
-      <Emblem size={size} variant={variant} />
+    <div className={`inline-flex items-center gap-2.5 sm:gap-3 select-none group ${className}`}>
+      <Emblem size={effectiveSize} variant={variant} light={isLight} />
 
       {showText && !iconOnly && (
         <div className="flex flex-col leading-tight text-left">
           <span
             className={`font-serif tracking-tight font-bold transition-colors ${
-              textSizes[size] || 'text-base sm:text-lg'
+              textSizes[effectiveSize] || 'text-base sm:text-lg'
             } ${isLight ? 'text-white' : 'text-[#22062C]'}`}
           >
             The Tailors&apos; Corner
@@ -114,7 +123,6 @@ export function Logo({
     </div>
   );
 
-  // If a destination URL is explicitly provided, wrap in Link
   if (to) {
     return (
       <Link to={to} className="inline-flex items-center focus:outline-none">
@@ -123,7 +131,6 @@ export function Logo({
     );
   }
 
-  // Otherwise, return pure non-link content (safe inside Navbar and Footer links)
   return content;
 }
 
