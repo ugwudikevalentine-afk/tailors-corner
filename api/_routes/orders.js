@@ -1,4 +1,4 @@
-import supabase from './db-client.js';
+import supabase from './_db-client.js';
 import { cors, preflight, handleError, paystackReady, paystackInitialize, sendEmail, genOrderNumber, genPaymentRef, appOrigin } from './_shared.js';
 
 export default async function handler(req, res) {

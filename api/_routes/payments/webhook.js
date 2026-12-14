@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import supabase from '../db-client.js';
+import supabase from '../_db-client.js';
 import { cors, handleError, paystackReady, paystackVerify, markOrderPaid } from '../_shared.js';
 
 export default async function handler(req, res) {

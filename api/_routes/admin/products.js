@@ -1,4 +1,4 @@
-import supabase from '../db-client.js';
+import supabase from '../_db-client.js';
 import { cors, preflight, handleError, requireAdmin, PRODUCT_EMBED } from '../_shared.js';
 
 function slugify(s) { return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }

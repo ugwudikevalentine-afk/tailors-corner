@@ -1,4 +1,4 @@
-import supabase from './db-client.js';
+import supabase from './_db-client.js';
 import { cors, preflight, handleError, PRODUCT_EMBED } from './_shared.js';
 
 export default async function handler(req, res) {
